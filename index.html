@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechCamp empowers young people with practical technology, coding, AI and digital skills for the future.">
+  <title>TechCamp — Build the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1463ff;
+      --blue-dark:#07338f;
+      --navy:#07142f;
+      --white:#fff;
+      --muted:#aebbd4;
+      --light:#f4f8ff;
+      --line:#dce7fa;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,Arial,sans-serif;
+      font-size:15px;
+      line-height:1.7;
+      color:var(--navy);
+      background:var(--white);
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{
+      position:absolute;
+      top:0;left:0;right:0;
+      z-index:10;
+      padding:22px 0;
+    }
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .logo{
+      font-size:21px;
+      font-weight:800;
+      letter-spacing:-.5px;
+      color:#fff;
+    }
+    .logo span{color:#61a0ff}
+    .nav-links{display:flex;gap:30px;align-items:center;color:#dce8ff}
+    .nav-links a:hover{color:#fff}
+    .nav-btn{
+      padding:10px 18px;
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:8px;
+    }
+    .hero{
+      min-height:720px;
+      display:flex;
+      align-items:center;
+      color:#fff;
+      background:
+        radial-gradient(circle at 80% 20%,rgba(20,99,255,.35),transparent 30%),
+        radial-gradient(circle at 20% 80%,rgba(47,133,255,.18),transparent 30%),
+        linear-gradient(135deg,#06132f,#0a2866 60%,#0b49b7);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      inset:auto 0 -1px 0;
+      height:90px;
+      background:var(--white);
+      clip-path:polygon(0 75%,100% 0,100% 100%,0 100%);
+    }
+    .hero-content{max-width:760px;padding-top:55px}
+    .eyebrow{
+      display:inline-flex;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.18);
+      color:#dce9ff;
+      margin-bottom:22px;
+    }
+    h1{
+      font-size:clamp(46px,7vw,76px);
+      line-height:1.02;
+      letter-spacing:-3px;
+      margin-bottom:24px;
+    }
+    h1 span{color:#63a2ff}
+    .hero p{
+      max-width:650px;
+      color:#d4e1f8;
+      font-size:17px;
+      margin-bottom:32px;
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-block;
+      padding:13px 21px;
+      border-radius:8px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    .btn-primary{background:#fff;color:#0a3da3}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-outline{border:1px solid rgba(255,255,255,.4);color:#fff}
+    .btn-outline:hover{background:rgba(255,255,255,.08)}
+    section{padding:95px 0}
+    .section-head{max-width:700px;margin-bottom:45px}
+    .label{
+      color:var(--blue);
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:1.5px;
+      font-size:12px;
+      margin-bottom:10px;
+    }
+    h2{font-size:clamp(31px,4vw,46px);line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px}
+    .section-head p{color:#62708a}
+    .importance{background:var(--light)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:15px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(21,62,125,.05);
+    }
+    .icon{
+      width:44px;height:44px;
+      display:grid;place-items:center;
+      border-radius:10px;
+      background:#e7f0ff;
+      color:var(--blue);
+      font-size:20px;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+    .card h3{font-size:19px;margin-bottom:9px}
+    .card p{color:#68758d}
+    .why{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .visual{
+      min-height:390px;
+      border-radius:20px;
+      padding:30px;
+      background:linear-gradient(145deg,#0a2b72,#1463ff);
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .visual:before,.visual:after{
+      content:"";
+      position:absolute;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:50%;
+    }
+    .visual:before{width:330px;height:330px;right:-100px;top:-80px}
+    .visual:after{width:230px;height:230px;left:-90px;bottom:-100px}
+    .visual-content{position:relative;z-index:2}
+    .visual .big{font-size:70px;font-weight:800;line-height:1;margin:40px 0 10px}
+    .visual p{color:#d7e5ff;max-width:330px}
+    .benefits{display:grid;gap:17px}
+    .benefit{display:flex;gap:14px;align-items:flex-start}
+    .check{
+      flex:0 0 28px;width:28px;height:28px;
+      display:grid;place-items:center;
+      border-radius:50%;
+      background:#e7f0ff;color:var(--blue);
+      font-weight:800;
+    }
+    .benefit h3{font-size:17px;margin-bottom:3px}
+    .benefit p{color:#68758d}
+    .cta{
+      padding:75px 0;
+      background:#07142f;
+      color:#fff;
+      text-align:center;
+    }
+    .cta h2{max-width:750px;margin:0 auto 15px}
+    .cta p{color:#bdcbe3;max-width:620px;margin:0 auto 27px}
+    footer{background:#040d20;color:#9eacc6;padding:24px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer strong{color:#fff}
+    @media(max-width:800px){
+      .nav-links{display:none}
+      .hero{min-height:680px}
+      .grid,.why{grid-template-columns:1fr}
+      .why{gap:35px}
+      .visual{min-height:310px}
+      section{padding:70px 0}
+    }
+    @media(max-width:520px){
+      h1{letter-spacing:-2px}
+      .hero p{font-size:15px}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">TECH<span>CAMP</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#importance">Importance</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#contact" class="nav-btn">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Technology • Skills • Future</div>
+          <h1>TECHCAMP<br>Build skills.<br><span>Build the future.</span></h1>
+          <p>TechCamp gives young people the practical technology skills, confidence and creativity they need to thrive in a digital world.</p>
+          <div class="actions">
+            <a href="#importance" class="btn btn-primary">Why TechCamp Matters</a>
+            <a href="#contact" class="btn btn-outline">Join the Movement</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">What is TechCamp?</div>
+          <h2>Learning technology by actually doing it.</h2>
+          <p>TechCamp is more than a technology class. It is an environment where students explore coding, artificial intelligence, digital creativity, problem-solving and the skills that power tomorrow's opportunities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="importance" id="importance">
+      <div class="container">
+        <div class="section-head">
+          <div class="label">Why it matters</div>
+          <h2>Technology is no longer optional.</h2>
+          <p>The world is becoming increasingly digital. TechCamp helps students move from simply consuming technology to understanding it, creating with it and using it to solve real problems.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>Future-ready skills</h3>
+            <p>Students develop practical digital skills that can remain valuable across education, careers and entrepreneurship.</p>
+          </article>
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>Creativity & innovation</h3>
+            <p>Technology becomes a tool for turning ideas into websites, apps, AI projects and solutions to everyday problems.</p>
+          </article>
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>Confidence to create</h3>
+            <p>Hands-on projects help students build confidence, learn from mistakes and discover what they are capable of.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="why">
+          <div class="visual">
+            <div class="visual-content">
+              <div class="label" style="color:#9ec4ff">The TechCamp mindset</div>
+              <div class="big">Learn.</div>
+              <div class="big" style="margin-top:-8px">Build.</div>
+              <div class="big" style="margin-top:-8px">Lead.</div>
+              <p>Give young people the knowledge and practical experience to become creators of the digital future.</p>
+            </div>
+          </div>
+          <div>
+            <div class="section-head">
+              <div class="label">The impact</div>
+              <h2>More than skills. A new way of thinking.</h2>
+            </div>
+            <div class="benefits">
+              <div class="benefit"><div class="check">✓</div><div><h3>Problem-solving</h3><p>Students learn to break big problems into smaller, solvable challenges.</p></div></div>
+              <div class="benefit"><div class="check">✓</div><div><h3>Digital confidence</h3><p>Hands-on practice makes technology feel accessible rather than intimidating.</p></div></div>
+              <div class="benefit"><div class="check">✓</div><div><h3>Career awareness</h3><p>Students discover pathways in software, AI, cybersecurity, design and other technology fields.</p></div></div>
+              <div class="benefit"><div class="check">✓</div><div><h3>Entrepreneurial thinking</h3><p>Students are encouraged to turn ideas and skills into useful products and opportunities.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <h2>Don't just prepare for the future. Start building it.</h2>
+        <p>Give the next generation an opportunity to learn, experiment, create and lead with technology.</p>
+        <a href="mailto:hello@techcamp.example" class="btn btn-primary">Get Started with TechCamp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>TECHCAMP</strong> — Building tomorrow's digital creators.</div>
+      <div>© 2026 TechCamp. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
